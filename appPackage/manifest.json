@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "2.0.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "City Tribune",
+    "websiteUrl": "https://newsroom-schedule-bot.azurewebsites.net",
+    "privacyUrl": "https://newsroom-schedule-bot.azurewebsites.net/privacy",
+    "termsOfUseUrl": "https://newsroom-schedule-bot.azurewebsites.net/terms"
+  },
+  "name": {
+    "short": "Schedule Bot",
+    "full": "Newsroom Schedule Bot"
+  },
+  "description": {
+    "short": "Manage publication dates in Teams",
+    "full": "A bot for newsroom journalists to register publication dates, detect scheduling conflicts, filter by editorial beat, and receive a daily morning digest."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#5865F2",
+  "bots": [
+    {
+      "botId": "${{BOT_ID}}",
+      "scopes": ["team", "groupchat", "personal"],
+      "commandLists": [
+        {
+          "scopes": ["team", "groupchat"],
+          "commands": [
+            { "title": "publish",   "description": "Register a publication date — /publish \"Title\" May 20" },
+            { "title": "schedule",  "description": "View the next 14 days for all journalists" },
+            { "title": "my",        "description": "See your own upcoming pieces" },
+            { "title": "conflicts", "description": "Find scheduling clashes" },
+            { "title": "beat",      "description": "Filter by editorial beat — /beat Politics" },
+            { "title": "setbeat",   "description": "Assign a journalist's beat — /setbeat Jane Politics" }
+          ]
+        },
+        {
+          "scopes": ["personal"],
+          "commands": [
+            { "title": "my",       "description": "See your own upcoming pieces" },
+            { "title": "schedule", "description": "View the next 14 days" }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": [
+    "${{BOT_DOMAIN}}"
+  ]
+}

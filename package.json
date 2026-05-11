@@ -1,0 +1,23 @@
+{
+  "name": "newsroom-schedule-bot",
+  "version": "2.0.0",
+  "description": "Microsoft Teams bot for newsroom publication scheduling",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.43.0",
+    "botbuilder": "^4.23.0",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "restify": "^11.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
